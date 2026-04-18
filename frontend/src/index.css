@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 50% 98%;
+    --foreground: 25 20% 18%;
+    --card: 0 0% 100%;
+    --card-foreground: 25 20% 18%;
+    --popover: 30 60% 96%;
+    --popover-foreground: 25 20% 18%;
+    --primary: 24 90% 56%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 50% 94%;
+    --secondary-foreground: 24 40% 30%;
+    --muted: 30 30% 93%;
+    --muted-foreground: 25 10% 46%;
+    --accent: 168 50% 40%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 10 80% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 30% 88%;
+    --input: 30 30% 88%;
+    --ring: 24 90% 56%;
+    --radius: 1rem;
+    --sidebar-background: 30 50% 97%;
+    --sidebar-foreground: 25 20% 25%;
+    --sidebar-primary: 24 90% 56%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 30 50% 93%;
+    --sidebar-accent-foreground: 24 40% 30%;
+    --sidebar-border: 30 30% 88%;
+    --sidebar-ring: 24 90% 56%;
+  }
+
+  .dark {
+    --background: 25 30% 10%;
+    --foreground: 30 30% 92%;
+    --card: 25 25% 14%;
+    --card-foreground: 30 30% 92%;
+    --popover: 25 25% 14%;
+    --popover-foreground: 30 30% 92%;
+    --primary: 24 85% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 25 20% 20%;
+    --secondary-foreground: 30 30% 90%;
+    --muted: 25 15% 22%;
+    --muted-foreground: 30 10% 55%;
+    --accent: 168 45% 42%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 10 75% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 25 15% 22%;
+    --input: 25 15% 22%;
+    --ring: 24 85% 55%;
+    --sidebar-background: 25 30% 12%;
+    --sidebar-foreground: 30 30% 90%;
+    --sidebar-primary: 24 85% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 25 20% 20%;
+    --sidebar-accent-foreground: 30 30% 90%;
+    --sidebar-border: 25 15% 22%;
+    --sidebar-ring: 24 85% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Noto Sans SC', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .fade-in-up {
+    animation: fadeInUp 0.5s ease-out forwards;
+    opacity: 0;
+  }
+  .fade-in-up-delay-1 { animation-delay: 0.1s; }
+  .fade-in-up-delay-2 { animation-delay: 0.2s; }
+  .fade-in-up-delay-3 { animation-delay: 0.3s; }
+  .fade-in-up-delay-4 { animation-delay: 0.4s; }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, transparent, rgba(244, 162, 97, 0.3), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .pulse-glow {
+    box-shadow: 0 0 0 0 rgba(244, 162, 97, 0.4);
+    animation: pulseGlow 2s infinite;
+  }
+
+  @keyframes pulseGlow {
+    0% { box-shadow: 0 0 0 0 rgba(244, 162, 97, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(244, 162, 97, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(244, 162, 97, 0); }
+  }
+}
+
+/* Markdown rendered content styles */
+.markdown-content {
+  line-height: 1.7;
+}
+
+.markdown-content p {
+  margin: 0;
+}
+
+.markdown-content p + p {
+  margin-top: 0.5em;
+}
+
+.markdown-content strong {
+  font-weight: 600;
+}
+
+.markdown-content em {
+  font-style: italic;
+}
+
+/* Remove all strikethrough/deleteline rendering from markdown */
+.markdown-content del,
+.markdown-content s,
+.markdown-content [style*="text-decoration: line-through"],
+.markdown-content [style*="text-decoration-line: line-through"] {
+  text-decoration: none !important;
+  text-decoration-line: none !important;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  margin: 0.5em 0;
+  padding-left: 1.5em;
+}
+
+.markdown-content li {
+  margin: 0.25em 0;
+}
+
+.markdown-content li::marker {
+  color: inherit;
+}
+
+.markdown-content code {
+  background: rgba(0, 0, 0, 0.05);
+  padding: 0.15em 0.4em;
+  border-radius: 0.25em;
+  font-size: 0.9em;
+}
+
+.markdown-content blockquote {
+  border-left: 3px solid currentColor;
+  padding-left: 0.75em;
+  margin: 0.5em 0;
+  opacity: 0.85;
+}
